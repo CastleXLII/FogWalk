@@ -1,0 +1,1 @@
+var e=6371008.8,t=Math.PI/180;function n(n,r){let i=Math.sin((r.lat-n.lat)*t/2),a=Math.sin((r.lng-n.lng)*t/2),o=i*i+Math.cos(n.lat*t)*Math.cos(r.lat*t)*a*a;return 2*e*Math.asin(Math.min(1,Math.sqrt(o)))}function r(n,r,i){return{lat:n.lat+i/e/t,lng:n.lng+r/(e*Math.cos(n.lat*t))/t}}export{r as n,n as t};

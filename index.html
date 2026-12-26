@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-theme="mist">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbfcfb">
+  <meta name="description" content="Walk to clear the fog from the map">
+  <meta name="apple-mobile-web-app-title" content="FogWalk">
+  <title>FogWalk</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <script type="module" crossorigin src="./assets/index-BApz3Qzc.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/geo-I4GUMD8M.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-CVl_jw9E.css">
+</head>
+<body>
+  <main id="map" aria-label="Map"></main>
+  <header>
+    <div class="messages">
+      <div id="status" class="chip" role="status">Loading…</div>
+      <a id="trysim" class="chip link" href="?sim" hidden>Try a simulated walk instead</a>
+      <div id="warning" class="chip warning" role="alert" hidden></div>
+      <button id="hideroute" class="chip link" type="button" hidden>Hide route</button>
+    </div>
+    <div class="tools">
+      <button id="pen" type="button" aria-label="Draw on the map" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg></button>
+      <button id="addplace" type="button" aria-label="Save a place" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 21c5-5.500 7-8.500 7-12a7 7 0 1 0-14 0c0 3.500 2 6.500 7 12zM12 6v6M9 9h6"/></svg></button>
+    </div>
+  </header>
+  <div id="toast" class="toast" role="status" hidden><span></span><button type="button" hidden></button></div>
+
+  <footer id="walkbar">
+    <div class="stats"><strong id="distance"></strong> <span id="distance-label"></span><small id="totals"></small></div>
+    <div class="row">
+      <button id="walk" class="main" type="button" disabled>Start walk</button>
+      <button id="sim" type="button" disabled hidden>Walk for me</button>
+      <button id="follow" type="button">Follow me</button>
+      <button id="menu" type="button" aria-haspopup="dialog">Menu</button>
+    </div>
+  </footer>
+  <footer id="penbar" hidden>
+    <fieldset id="pencolors" class="swatches"><legend class="sr">Pen colour</legend></fieldset>
+    <div class="row">
+      <fieldset id="penwidths" class="widths"><legend class="sr">Pen thickness</legend></fieldset>
+      <button id="eraser" type="button" aria-pressed="false">Eraser</button>
+      <button id="undo" type="button">Undo</button>
+      <button id="pendone" class="main" type="button">Done</button>
+    </div>
+  </footer>
+
+  <dialog id="menubox" aria-labelledby="menutitle">
+    <div class="head"><h2 id="menutitle">Menu</h2><button type="button" data-close aria-label="Close menu">Close</button></div>
+    <div class="list">
+      <button id="openwalks" type="button">Walk history<span></span></button>
+      <button id="openfinds" type="button">Discoveries<span></span></button>
+      <button id="openplaces" type="button">Saved places<span></span></button>
+    </div>
+    <fieldset id="themes"><legend>Theme</legend></fieldset>
+    <fieldset id="marker"><legend>Your marker</legend>
+      <div class="row">
+        <span id="markerface" class="markerface"></span>
+        <button id="pickmarker" type="button">Choose picture</button>
+        <button id="resetmarker" type="button" hidden>Use the dot</button>
+      </div>
+      <input id="markerfile" type="file" accept=".svg,.png,.jpg,.jpeg,image/svg+xml,image/png,image/jpeg" aria-label="Marker picture" hidden>
+    </fieldset>
+    <label class="check"><input id="showink" type="checkbox" checked> Show drawings</label>
+    <div class="list">
+      <button id="install" type="button">Install to home screen</button>
+      <button id="export" type="button">Export a backup</button>
+      <button id="import" type="button">Import a backup</button>
+    </div>
+    <input id="file" type="file" accept=".json,application/json" aria-label="Backup file" hidden>
+  </dialog>
+
+  <dialog id="listbox" aria-labelledby="listtitle">
+    <div class="head"><h2 id="listtitle"></h2><button type="button" data-close>Close</button></div>
+    <div id="listbody"></div>
+  </dialog>
+
+  <dialog id="placebox" aria-labelledby="placetitle">
+    <form id="placeform" method="dialog">
+      <h2 id="placetitle">Save this place</h2>
+      <label class="field">Name <input id="placename" name="place" type="text" maxlength="60" autocomplete="off" placeholder="Good tea here…"></label>
+      <fieldset id="placecolors" class="swatches"><legend>Colour</legend></fieldset>
+      <fieldset id="placeicons" class="icons"><legend>Icon</legend></fieldset>
+      <div class="row">
+        <button class="main" type="submit">Save place</button>
+        <button id="deleteplace" type="button">Delete</button>
+        <button type="button" data-close>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
