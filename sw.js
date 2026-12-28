@@ -1,6 +1,6 @@
 // Lets FogWalk open without a connection. The build fills in the two constants.
-const VERSION = '41e17b34ff48';
-const FILES = ["./","apple-touch-icon.png","assets/geo-I4GUMD8M.js","assets/index-CVl_jw9E.css","assets/index-I9y8aBBw.js","assets/maplibre-gl-worker-nLUNR9hF.js","assets/readex-pro-arabic-wght-normal-LoHbcz4b.woff2","assets/readex-pro-extra-wght-normal-JsUKGgvO.woff2","assets/readex-pro-latin-ext-wght-normal-Da-_oUXL.woff2","assets/readex-pro-latin-wght-normal-BY5WbiuT.woff2","assets/readex-pro-vietnamese-wght-normal-Bh14xh0l.woff2","assets/sim-DntU8LAD.js","icon-192.png","icon-512.png","icon-maskable.png","manifest.webmanifest"];
+const VERSION = 'a40b80f1fc8c';
+const FILES = ["./","apple-touch-icon.png","assets/geo-I4GUMD8M.js","assets/index-B1ULY3rI.js","assets/index-CVl_jw9E.css","assets/maplibre-gl-worker-nLUNR9hF.js","assets/readex-pro-arabic-wght-normal-LoHbcz4b.woff2","assets/readex-pro-extra-wght-normal-JsUKGgvO.woff2","assets/readex-pro-latin-ext-wght-normal-Da-_oUXL.woff2","assets/readex-pro-latin-wght-normal-BY5WbiuT.woff2","assets/readex-pro-vietnamese-wght-normal-Bh14xh0l.woff2","assets/sim-DntU8LAD.js","icon-192.png","icon-512.png","icon-maskable.png","manifest.webmanifest"];
 const SHELL = `fogwalk-shell-${VERSION}`;
 const TILES = 'fogwalk-tiles-1';
 const MAX_TILES = 1200;
