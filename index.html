@@ -10,9 +10,9 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon-192.png">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <script type="module" crossorigin src="./assets/index-B1ULY3rI.js"></script>
+  <script type="module" crossorigin src="./assets/index-BlYWwxlh.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/geo-I4GUMD8M.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-CVl_jw9E.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-D6ywQInw.css">
 </head>
 <body>
   <main id="map" aria-label="Map"></main>
@@ -31,7 +31,10 @@
   <div id="toast" class="toast" role="status" hidden><span></span><button type="button" hidden></button></div>
 
   <footer id="walkbar">
-    <div class="stats"><strong id="distance"></strong> <span id="distance-label"></span><small id="totals"></small></div>
+    <div class="stats">
+      <div><strong id="distance"></strong> <span id="distance-label"></span><small id="totals"></small></div>
+      <button id="area" type="button" hidden><span class="sr">Your area: </span><span id="areaname"></span><small id="areapercent"></small><span class="sr"> explored</span></button>
+    </div>
     <div class="row">
       <button id="walk" class="main" type="button" disabled>Start walk</button>
       <button id="sim" type="button" disabled hidden>Walk for me</button>
@@ -55,6 +58,7 @@
       <button id="openwalks" type="button">Walk history<span></span></button>
       <button id="openfinds" type="button">Discoveries<span></span></button>
       <button id="openplaces" type="button">Saved places<span></span></button>
+      <button id="openareas" type="button">Areas<span></span></button>
     </div>
     <fieldset id="themes"><legend>Theme</legend></fieldset>
     <fieldset id="marker"><legend>Your marker</legend>
@@ -65,6 +69,7 @@
       </div>
       <input id="markerfile" type="file" accept=".svg,.png,.jpg,.jpeg,image/svg+xml,image/png,image/jpeg" aria-label="Marker picture" hidden>
     </fieldset>
+    <label class="check"><input id="showareas" type="checkbox" checked> Show area borders</label>
     <label class="check"><input id="showink" type="checkbox" checked> Show drawings</label>
     <div class="list">
       <button id="install" type="button">Install to home screen</button>
